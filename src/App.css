@@ -91,8 +91,26 @@ body {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
 }
 
+.product-select {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.product-select:focus-visible {
+  outline: 2px solid #d1512d;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
 .card-img-container {
   position: relative;
+  display: block;
   background-color: #000;
   border-radius: 12px;
   overflow: hidden;
@@ -107,6 +125,7 @@ body {
 }
 
 .burger-title {
+  display: block;
   font-size: 16px;
   font-weight: 700;
   margin: 4px 0;
@@ -228,6 +247,12 @@ body {
   background-color: #222222;
 }
 
+.add-to-cart-btn:disabled,
+.checkout-btn:disabled {
+  background-color: #777;
+  cursor: not-allowed;
+}
+
 .cart-bar {
   display: flex;
   justify-content: space-between;
@@ -250,4 +275,97 @@ body {
   padding: 10px 20px;
   font-weight: bold;
   cursor: pointer;
+}
+
+.product-modal {
+  position: fixed;
+  width: min(90vw, 480px);
+  max-height: 85vh;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 2px solid #d1512d;
+  border-radius: 18px;
+  color: #333;
+  background: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.product-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.product-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  color: #333;
+  background: #f0f0f0;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.product-modal-img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.product-modal h2 {
+  margin: 0 0 12px;
+  color: #111;
+  font-size: 24px;
+}
+
+.product-modal p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.product-modal-description {
+  line-height: 1.5;
+}
+
+.checkout-modal {
+  max-width: 520px;
+}
+
+.checkout-modal h2 {
+  padding-right: 32px;
+}
+
+.checkout-items {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.checkout-total {
+  text-align: right;
+}
+
+.checkout-modal .add-to-cart-btn {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.checkout-modal [role="status"] {
+  padding: 16px 0;
+  text-align: center;
 }
